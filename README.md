@@ -4,7 +4,7 @@
 
 <p align="center"><b>🥇 1st place at the <a href="https://itch.io/jam/soilscape-italia-2026">SOILSCAPE Italia 2026</a> hackathon</b></p>
 
-<p align="center">🎮 <b><a href="https://rubenssattanino.github.io/soilscape-italia-2026/">Play it in your browser</a></b> · works on desktop and on phones (landscape)</p>
+<p align="center">🎮 <b><a href="https://rubenssattanino.itch.io/radici">Play it on itch.io</a></b> · works on desktop and on phones (landscape)</p>
 
 ---
 
