@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f2ead6">
+<title>Radici – Soil Keeper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+</script>
+</head>
+<body>
+<div id="game">
+  <div id="world">
+    <canvas id="bg"></canvas>
+    <canvas id="gl"></canvas>
+    <canvas id="fg"></canvas>
+    <div id="paper"></div>
+  </div>
+  <div id="flash"></div>
+
+  <div id="hud" class="hidden">
+    <div id="pbox">
+      <div class="lbl"><span data-t="polluted"></span> <b id="ptxt">0%</b></div>
+      <div class="bar"><div id="pfill"></div><i class="mark"></i></div>
+    </div>
+    <div id="wave"></div>
+    <div id="right"><div id="hearts"></div><div id="lives"></div><div id="acornBox"><img id="acornImg" alt=""><b id="acornN">0</b></div><div id="antBox" class="hidden">🧪 <b id="antN">0</b></div><div id="layer"></div></div>
+    <div id="ai"><span class="dot"></span><span data-t="aiLabel"></span> <b id="aitxt">0%</b> · <span data-t="aiAcc"></span> <b id="acctxt">0%</b></div>
+    <div id="autos"></div>
+    <div id="bossbar" class="hidden"><div id="bossName"></div><div class="bar"><div id="bossFill"></div></div></div>
+    <div id="toasts"></div>
+  </div>
+
+  <div id="controls" class="hidden">
+    <div id="stick"><div id="knob"></div></div>
+    <button id="bDig" class="btn small"><span id="digIco">⛏️</span></button>
+    <button id="bJump" class="btn"><span>⬆️</span></button>
+    <button id="bAtk" class="btn big"><span id="atkIco">🌰</span></button>
+  </div>
+  <div id="powers" class="hidden">
+    <button class="btn pw" id="pwFlood"><span>🌊</span><i class="n"></i><em>1</em></button>
+    <button class="btn pw" id="pwSlide"><span>🪨</span><i class="n"></i><em>2</em></button>
+    <button class="btn pw" id="pwBranch"><span>🌿</span><i class="n"></i><em>3</em></button>
+    <button class="btn pw" id="bSp"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" id="ring"/></svg><span>🌸</span><em>Q</em></button>
+  </div>
+  <div id="keys" class="hidden" data-t="keys"></div>
+  <button id="bPause" class="btn hidden">⏸️</button>
+  <button id="bSpeed" class="btn hidden">1×</button>
+
+  <div id="pause" class="screen hidden">
+    <div class="card">
+      <h1 data-t="paused"></h1>
+      <div id="pauseInfo"></div>
+      <button id="resume" class="cta" data-t="resume"></button>
+      <button class="lang" id="lang3"></button>
+      <div class="row2"><button id="glossBtn2" class="cta2" data-t="glossBtn"></button><button id="autoBtn2" class="cta2"></button><button id="musicBtn2" class="cta2"></button></div>
+      <button id="quit" class="cta2" data-t="quit"></button>
+    </div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="card menucard">
+      <button class="lang" id="lang1">🇮🇹 Italiano</button>
+      <div class="mcol1">
+      <h1>Radici</h1>
+      <h2 data-t="subtitle"></h2>
+      <p data-t="intro1"></p>
+      <p data-t="intro2"></p>
+      </div><div class="mcol2">
+      <div class="pickttl" data-t="pickHero"></div>
+      <div id="heroPick"><button class="hpick" data-g="m"><canvas width="64" height="80"></canvas><span data-t="boy"></span></button><button class="hpick" data-g="f"><canvas width="64" height="80"></canvas><span data-t="girl"></span></button></div>
+      <button id="play" class="cta" data-t="play"></button>
+      <div class="row2"><button id="glossBtn" class="cta2" data-t="glossBtn"></button><button id="autoBtn" class="cta2"></button><button id="musicBtn" class="cta2"></button></div>
+      <div id="best"></div>
+      <div id="loading" data-t="loading"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="end" class="screen hidden">
+    <div class="card">
+      <button class="lang" id="lang2">🇮🇹 Italiano</button>
+      <h1 id="endTitle"></h1>
+      <p id="endText"></p>
+      <div id="endStats"></div>
+      <button id="again" class="cta" data-t="again"></button>
+    </div>
+  </div>
+  <div id="gloss" class="screen hidden">
+    <div class="card wide">
+      <h2 data-t="glossTitle"></h2>
+      <div id="glossTabs" class="row2"><button class="cta2 tab sel" data-tab="manual"></button><button class="cta2 tab" data-tab="enemies"></button><button class="cta2 tab" data-tab="allies"></button></div>
+      <div id="glossList"></div>
+      <button id="glossClose" class="cta2" data-t="close"></button>
+    </div>
+  </div>
+  <div id="shop" class="screen hidden">
+    <div class="card wide">
+      <h1 data-t="shopTitle" style="font-size:52px"></h1>
+      <p data-t="shopSub"></p>
+      <div id="shopAc"></div>
+      <div id="shopList"></div>
+      <button id="shopClose" class="cta2" data-t="bye"></button>
+    </div>
+  </div>
+  <div id="rotate" data-t="rotate"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
